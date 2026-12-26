@@ -43,22 +43,24 @@ const DRAW = {
     return ['0 0 180 130', s];
   },
   polygon(f) { const { at, box } = fit([...f.points, ...(f.dashed || [])]); return [box, poly(f.points.map(at)) + (f.dashed ? line(...f.dashed.flatMap(at), 'da') : '')]; },
-  'rectangles-on-grid': f => [`-2 -2 ${n(f.cols) * 40 + 4} ${n(f.rows) * 40 + 4}`, grid(n(f.cols), n(f.rows)) + f.rectangles.map(r => `<rect class="rc" x="${n(r.x) * 40}" y="${n(r.y) * 40}" width="${n(r.width) * 40}" height="${n(r.height) * 40}"/><text x="${(n(r.x) + n(r.width) / 2) * 40}" y="${(n(r.y) + n(r.height) / 2) * 40 + 6}">${esc(r.label)}</text>`).join('')],
+  'rectangles-on-grid': f => [`-2 -2 ${n(f.cols) * 40 + 4} ${n(f.rows) * 40 + 4}`, grid(n(f.cols), n(f.rows)) + f.rectangles.map(r => `<rect class="rc" x="${n(r.x) * 40}" y="${n(r.y) * 40}" width="${n(r.width) * 40}" height="${n(r.height) * 40}"/><text x="${(n(r.x) + n(r.width) / 2) * 40}" y="${(n(r.y) + n(r.height) / 2) * 40 + 6}">${label(r.label)}</text>`).join('')],
   'bar-chart'(f) {
     const top = n(f.max), y = v => 210 - 180 * n(v) / top, w = 400 / f.bars.length;
     let s = '';
     for (let v = 0; v <= top; v += Math.max(n(f.step), top / 50)) s += `<line class="gl" x1="50" y1="${y(v)}" x2="450" y2="${y(v)}"/><text x="28" y="${y(v) + 6}">${group(v)}</text>`;
-    s += f.bars.map((b, i) => `<rect class="hl" x="${50 + w * (i + 0.2)}" y="${y(b.value)}" width="${w * 0.6}" height="${210 - y(b.value)}"/><text x="${50 + w * (i + 0.5)}" y="236">${esc(b.label)}</text>`).join('');
+    s += f.bars.map((b, i) => `<rect class="hl" x="${50 + w * (i + 0.2)}" y="${y(b.value)}" width="${w * 0.6}" height="${210 - y(b.value)}"/><text x="${50 + w * (i + 0.5)}" y="236">${label(b.label)}</text>`).join('');
     return ['0 0 460 245', s + line(50, 210, 450, 210)];
   },
   shapes(f) {
     const cols = Math.min(3, f.items.length), rows = Math.ceil(f.items.length / 3);
     return [`0 0 ${cols * 220} ${rows * 175}`, f.items.map((it, i) => {
       const xs = it.points.map(p => n(p[0])), ys = it.points.map(p => n(p[1])), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0, k = Math.min(170 / w, 115 / h), cx = i % 3 * 220 + 110, cy = Math.floor(i / 3) * 175 + 95;
-      return `<text x="${cx}" y="${cy - 70}">${esc(it.label)}</text>` + poly(it.points.map(p => [cx + (n(p[0]) - x0 - w / 2) * k, cy + (n(p[1]) - y0 - h / 2) * k]), 'f');
+      return `<text x="${cx}" y="${cy - 70}">${label(it.label)}</text>` + poly(it.points.map(p => [cx + (n(p[0]) - x0 - w / 2) * k, cy + (n(p[1]) - y0 - h / 2) * k]), 'f');
     }).join('')];
   }
 };
+// The two invisible marks keep a Hebrew label in its own direction inside a left-to-right picture.
+const label = t => `\u2068${esc(t)}\u2069`;
 export function figureSvg(f, cls = '') {
   const [vb, inner] = DRAW[f.kind](f);
   return `<svg class="${cls}" viewBox="${vb}" role="img" aria-label="${esc(f.alt)}">${inner}</svg>`;

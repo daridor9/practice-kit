@@ -22,12 +22,18 @@ It fits maths in grades 3 to 6 best.
 
 | Included test | Questions |
 |---|---|
+| `he-grade3-warmup-a`: grade 3 maths, warm-up | 12 |
 | `he-grade3-maths-a`: grade 3 maths | 20 |
+| `he-grade3-challenge-a`: grade 3 maths, challenge | 12 |
 | `he-grade4-warmup-a`: grade 4 maths, warm-up | 12 |
 | `he-grade4-maths-a`: grade 4 maths | 22 |
 | `he-grade4-challenge-a`: grade 4 maths, challenge | 12 |
+| `he-grade5-warmup-a`: grade 5 maths, warm-up | 12 |
 | `he-grade5-maths-a`: grade 5 maths | 20 |
+| `he-grade5-challenge-a`: grade 5 maths, challenge | 12 |
+| `he-grade6-warmup-a`: grade 6 maths, warm-up | 12 |
 | `he-grade6-maths-a`: grade 6 maths | 22 |
+| `he-grade6-challenge-a`: grade 6 maths, challenge | 12 |
 
 Israel is replacing its 2006 maths curriculum one grade at a time. In the 2026-27 school year, grades 1 to 3 use the new one and grades 4 to 6 still use the old one. So the grade 3 test follows the new curriculum, and the tests for grades 4 to 6 follow the 2006 one. They sample the main topics of the whole school year, so some may not have been taught yet. No teacher has reviewed them yet.
 
