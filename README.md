@@ -23,7 +23,9 @@ It fits maths in grades 3 to 6 best.
 | Included test | Questions |
 |---|---|
 | `he-grade3-maths-a`: grade 3 maths | 20 |
+| `he-grade4-warmup-a`: grade 4 maths, warm-up | 12 |
 | `he-grade4-maths-a`: grade 4 maths | 22 |
+| `he-grade4-challenge-a`: grade 4 maths, challenge | 12 |
 | `he-grade5-maths-a`: grade 5 maths | 20 |
 | `he-grade6-maths-a`: grade 6 maths | 22 |
 

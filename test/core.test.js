@@ -75,6 +75,7 @@ test('wrong shapes and dangerous sizes are refused', () => {
     'condition that is always true': q => { delete q[0].answers; q[0].conditions = ['[[a]] = [[a]]']; q[0].example = { a: '1' }; },
     'null question': (q, t) => { t.parts[0].questions[0] = null; },
     'body as text': q => { q[0].body = 'x'; },
+    'unknown level': (q, t) => { t.level = 'hard"><b>'; },
     'markup in an id': q => { q[1].body[0].id = 'a"onclick="x'; },
     'markup in a width': q => { q[10].blanks.a.width = '3px"><b>'; },
     'markup in a color': (q, t) => { t.picture.colors.r = 'red;background:url(x)'; },

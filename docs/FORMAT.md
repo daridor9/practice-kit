@@ -18,6 +18,7 @@ A test is one JSON file. It is plain data: no code and no HTML.
 - `id`: lowercase letters, digits and hyphens. It must be unique, because the pupil's progress is saved under it.
 - `license`: for example `CC-BY-4.0`. `credit` (optional) says who to credit. Both are printed in every downloaded file.
 - `language`: must match a folder in `locales/`. For now only `he` exists.
+- `level` (optional): `warmup`, `regular` or `challenge`. Without it, a test is `regular`. A challenge has more steps and asks for more thinking, but no material from a higher grade.
 - `parts`: the topics. Each part becomes one round of the practice.
 - `picture` (optional): the hidden pixel picture. `rows` is a list of equal-length strings, and `colors` maps each character to a `#rrggbb` color.
 

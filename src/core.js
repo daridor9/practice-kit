@@ -143,6 +143,7 @@ export function validateTest(t) {
   if (typeof t.language !== 'string' || !/^[a-z]{2,3}$/.test(t.language)) errors.push('"language" must be a two or three letter code, such as "he".');
   for (const k of ['title', 'license']) if (!isText(t[k], 200)) errors.push(`"${k}" is missing or too long.`);
   for (const k of ['grade', 'credit']) if (t[k] !== undefined && !isText(t[k], 300)) errors.push(`"${k}" must be text.`);
+  if (t.level !== undefined && !['warmup', 'regular', 'challenge'].includes(t.level)) errors.push('"level" must be warmup, regular or challenge.');
   if (t.picture !== undefined) {
     const { rows, colors } = isObj(t.picture) ? t.picture : {};
     if (!isList(rows, 4, 20, r => typeof r === 'string' && r.length === rows[0].length && r.length >= 4 && r.length <= 24)) errors.push('"picture": "rows" must be 4 to 20 strings of the same length, 4 to 24 characters.');
