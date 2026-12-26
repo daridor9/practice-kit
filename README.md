@@ -2,7 +2,7 @@
 
 [עברית](README.he.md)
 
-Interactive practice pages for primary-school maths, with an AI chat as the session manager. Start from a ready test, a list of topics, or a worksheet. Free, with no accounts and no tracking.
+A maths practice site for children in grades 3 to 6, in Hebrew. Children pick a grade and start solving, with hints, solutions and a scratch pad. Grades 3 to 5 have ready tests. For any grade, a parent or teacher can make a new test from a list of topics or a worksheet, and let an AI chat run the session. Free, with no accounts and no tracking.
 
 A parent downloads one zip with three files:
 
