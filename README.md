@@ -14,7 +14,11 @@ A parent downloads one zip with three files:
 
 The page checks the answers. The AI chat runs the rounds, gives hints, reviews written explanations and writes a short report for the parents. The two are connected only by copy and paste, so any AI chat should do.
 
-**Status:** early version, in Hebrew only. It fits maths in grades 3 to 6 best.
+**Status: beta.** New, in Hebrew only, and no teacher has reviewed the questions yet, so expect some mistakes. Found one, or have an idea? [Leave a comment](https://github.com/daridor9/practice-kit/issues/new?template=feedback.yml) (needs a free GitHub account). Comments are public: please leave out children's names, schools and other personal details.
+
+**Website:** https://daridor9.github.io/practice-kit/
+
+It fits maths in grades 3 to 6 best.
 
 | Included test | Questions |
 |---|---|
@@ -26,7 +30,7 @@ Israel is replacing its 2006 maths curriculum one grade at a time. In the 2026-2
 
 ## Make your own, without code
 
-Open the site (`dist/index.html` after a build):
+Open [the website](https://daridor9.github.io/practice-kit/):
 
 1. Choose how to start: **topics** (pick a grade and tick what has been taught), **a new version** of a ready test, or **a worksheet** you have. Then choose how many questions and how hard.
 2. Copy the instructions the page writes, and paste them into an AI chat.

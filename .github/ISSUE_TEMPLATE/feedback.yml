@@ -1,0 +1,44 @@
+name: הערה, טעות או רעיון
+description: מצאתם טעות בשאלה, משהו לא עבד, או שיש לכם רעיון? כתבו לנו.
+title: "[הערה] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        תודה שעוזרים לשפר את הערכה! **כל מה שנכתב כאן גלוי לכולם.** בבקשה בלי שם של ילד, בית ספר או פרטים אישיים אחרים.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: על מה ההערה?
+      options:
+        - טעות בשאלה, בתשובה, ברמז או בציור
+        - משהו לא עובד
+        - משהו לא ברור
+        - רעיון או בקשה
+        - אחר
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: איפה?
+      placeholder: "למשל: כיתה ד', שאלה 7"
+  - type: textarea
+    id: what
+    attributes:
+      label: מה קרה, או מה כדאי לשנות?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: מכשיר ודפדפן (אם משהו לא עבד)
+      placeholder: "למשל: Windows, Chrome"
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: פרטיות
+      options:
+        - label: אין בהערה שם של ילד, בית ספר או פרטים אישיים.
+          required: true

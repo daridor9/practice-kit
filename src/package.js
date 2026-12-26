@@ -31,7 +31,7 @@ export function makePackage(test, a) {
   });
   const cc = test.license === 'CC-BY-4.0', by = test.credit || test.title;
   const licence = cc ? 'CC BY 4.0, https://creativecommons.org/licenses/by/4.0/' : test.license;
-  const credits = `<p class="credits">${esc(ui.questionsBy)}: ${esc(by)}. ${cc ? '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>' : esc(test.license)}. ${esc(ui.sayChanges)} ${esc(ui.codeBy)}: <a href="https://github.com/daridor9/practice-kit">practice-kit</a>, MIT.</p>`;
+  const credits = `<p class="credits"><b>${esc(ui.beta)}</b> ${esc(ui.questionsBy)}: ${esc(by)}. ${cc ? '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>' : esc(test.license)}. ${esc(ui.sayChanges)} ${esc(ui.codeBy)}: <a href="https://github.com/daridor9/practice-kit">practice-kit</a>, MIT.</p>`;
   const common = { notice: a.notice.replace(/--+/g, '-'), credits, lang: esc(test.language), dir: ui.dir, title: esc(test.title) };
   return {
     '1-START-HERE.html': put(a.guide, { ...common, count: qs.length, tutor: esc(tutor) }),
