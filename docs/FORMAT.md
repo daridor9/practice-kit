@@ -37,7 +37,7 @@ A test is one JSON file. It is plain data: no code and no HTML.
 }
 ```
 
-- Put numbers, fractions and equations between backticks, so they read left to right in every language. In an equation there, use only numbers, brackets and comparison signs, and `×` to multiply, `:` or `÷` to divide and `−` or `-` to subtract. The checker recalculates every equation it finds there, and refuses one it cannot calculate, such as `2^3 = 8`. Write such an equation as plain text, without backticks, or in words. Nobody checks it then, so check it yourself.
+- Put numbers, fractions and equations between backticks, so they read left to right in every language. In an equation there, use only numbers, brackets and comparison signs, and `×` to multiply, `:` or `÷` to divide and `−` or `-` to subtract. A fraction written without spaces, such as `3/8`, is one number, so `3/4 : 1/8 = 6` is true. The checker recalculates every equation it finds there, and refuses one it cannot calculate, such as `2^3 = 8`. Write such an equation as plain text, without backticks, or in words. Nobody checks it then, so check it yourself.
 - `[[a]]` is a box to fill in. An id is 1 to 8 lowercase letters or digits, starts with a letter, and is unique within the question.
 - `skill` (optional): what the question practises, in a few words. It is not shown to the child. It is used to ask for a new version of the test.
 - `hint` is one text for the whole question, or one text per answer id. A hint must not give the answer.

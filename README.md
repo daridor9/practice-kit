@@ -2,7 +2,7 @@
 
 [עברית](README.he.md)
 
-A maths practice site for children in grades 3 to 6, in Hebrew. Children pick a grade and start solving, with hints, solutions and a scratch pad. Grades 3 to 5 have ready tests. For any grade, a parent or teacher can make a new test from a list of topics or a worksheet, and let an AI chat run the session. Free, with no accounts and no tracking.
+A maths practice site for children in grades 3 to 6, in Hebrew. Children pick a grade and start solving, with hints, solutions and a scratch pad. Each grade has a ready test. A parent or teacher can make a new test from a list of topics or a worksheet, and let an AI chat run the session. Free, with no accounts and no tracking.
 
 A parent downloads one zip with three files:
 
@@ -25,8 +25,9 @@ It fits maths in grades 3 to 6 best.
 | `he-grade3-maths-a`: grade 3 maths | 20 |
 | `he-grade4-maths-a`: grade 4 maths | 22 |
 | `he-grade5-maths-a`: grade 5 maths | 20 |
+| `he-grade6-maths-a`: grade 6 maths | 22 |
 
-Israel is replacing its 2006 maths curriculum one grade at a time. In the 2026-27 school year, grades 1 to 3 use the new one and grades 4 to 6 still use the old one. So the grade 3 test follows the new curriculum, and the grade 4 and grade 5 tests follow the 2006 one. They sample the main topics of the whole school year, so some may not have been taught yet. No teacher has reviewed them yet.
+Israel is replacing its 2006 maths curriculum one grade at a time. In the 2026-27 school year, grades 1 to 3 use the new one and grades 4 to 6 still use the old one. So the grade 3 test follows the new curriculum, and the tests for grades 4 to 6 follow the 2006 one. They sample the main topics of the whole school year, so some may not have been taught yet. No teacher has reviewed them yet.
 
 ## Make your own, without code
 
@@ -37,7 +38,7 @@ Open [the website](https://daridor9.github.io/practice-kit/):
 3. Paste the answer back into the page. It lists anything that needs fixing.
 4. Go through every question yourself, then download the package.
 
-The topic lists for grades 3 to 5 are in `locales/he/topics.json`. They follow the Israeli curriculum in use in 2026-27. For other grades, type the topics yourself.
+The topic lists for grades 3 to 6 are in `locales/he/topics.json`. They follow the Israeli curriculum in use in 2026-27. For other grades, type the topics yourself.
 
 ## What the checker can and cannot do
 

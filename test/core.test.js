@@ -49,6 +49,11 @@ test('the calculator is exact and refuses what it cannot do', () => {
   assert.equal(evaluate('5').compared, false);
   assert.equal(evaluate('1 = 1 && 5').compared, false);
 });
+test('a tight fraction is one number when dividing', () => {
+  assert.ok(ok('3/4 : 1/8 = 6') && ok('6 : 1/3 = 18') && ok('2/3 × 4/5 = 8/15') && ok('20 : 4 : 5 = 1') && ok('10 / 40 = 1/4'));
+  assert.ok(!ok('3/4 : 1/8 = 3/32'));
+  for (const bad of ['1/0 = 1', '1/2/3 = 1/6 7']) assert.throws(() => evaluate(bad));
+});
 test('numbers with odd commas are not read as something else', () => {
   assert.equal(toNumber('3,052'), 3052);
   assert.equal(toNumber(' .5 '), 0.5);
@@ -115,7 +120,7 @@ test('text in a test cannot break out of the page', () => {
 const TOPICS = JSON.parse(read('locales/he/topics.json')), TEMPLATE = read('prompts/make-a-test.md'), FORMAT = read('docs/FORMAT.md');
 const ask = r => buildPrompt(TEMPLATE, FORMAT, { count: '15', level: 'regular', id: 'he-test-abc123', extra: '', topics: [], ...r });
 test('topic lists are complete and have no repeats', () => {
-  assert.deepEqual(TOPICS.grades.map(g => g.id), ['3', '4', '5']);
+  assert.deepEqual(TOPICS.grades.map(g => g.id), ['3', '4', '5', '6']);
   for (const g of TOPICS.grades) {
     const names = g.groups.flatMap(x => x.topics.map(t => t.name));
     assert.ok(g.name && g.programme && g.avoid && names.length >= 15 && names.every(Boolean));
@@ -150,7 +155,7 @@ test('the grade is found from the id or from the text', () => {
   const find = t => gradeOfTest({ title: '', ...t }, TOPICS.grades)?.id;
   assert.equal(find({ id: 'he-grade3-abc123' }), '3');
   assert.equal(find({ id: 'he-test-abc123', grade: 'כיתה ה׳, לפי תוכנית הלימודים' }), '5');
-  assert.equal(find({ id: 'he-test-abc123', grade: "כיתה ו'" }), undefined);
+  assert.equal(find({ id: 'he-test-abc123', grade: "כיתה ז'" }), undefined);
 });
 test('material past the grade is pointed out, and the ready tests have none', () => {
   const grade = id => TOPICS.grades.find(g => g.id === id), one = text => [{ text }];

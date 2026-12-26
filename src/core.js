@@ -36,11 +36,11 @@ const parseNumber = t => { const [w, f = ''] = t.replace(/,/g, '').split('.'); i
 export function evaluate(src) {
   if (String(src).length > 300) throw new Error('too long');
   const tokens = [];
-  let rest = String(src).replace(/−|–/g, '-').replace(/×/g, '*').replace(/[:÷]/g, '/').trim();
+  let rest = String(src).replace(/−|–/g, '-').replace(/×/g, '*').replace(/÷/g, ':').trim();
   while (rest) {
-    const m = /^(\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\d,]\d)|\d+(?:\.\d+)?|&&|!=|<=|>=|[-+*/()<>=])\s*/.exec(rest);
+    const m = /^(\d+\/\d+(?![\d\/.])|\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\d,]\d)|\d+(?:\.\d+)?|&&|!=|<=|>=|[-+*/:()<>=])\s*/.exec(rest);
     if (!m) throw new Error('not an expression');
-    tokens.push(m[1]);
+    tokens.push(m[1] === ':' ? '/' : m[1]);
     rest = rest.slice(m[0].length);
   }
   let i = 0;
@@ -49,6 +49,7 @@ export function evaluate(src) {
     if (t === '(') { const v = sum(); if (tokens[i++] !== ')') throw new Error('missing )'); return v; }
     if (t === '-') { const [a, b] = atom(); return [-a, b]; }
     if (t === undefined || !/^\d/.test(t)) throw new Error('not an expression');
+    if (t.includes('/')) { const [a, b] = t.split('/').map(parseNumber); return frac(a[0], b[0]); } // 3/8 written tightly is one number, so 3/4 : 1/8 = 6
     return parseNumber(t);
   };
   const product = () => { let v = atom(); while (tokens[i] === '*' || tokens[i] === '/') { const op = tokens[i++], w = atom(); v = op === '*' ? frac(v[0] * w[0], v[1] * w[1]) : frac(v[0] * w[1], v[1] * w[0]); } return v; };

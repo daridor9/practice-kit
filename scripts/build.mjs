@@ -22,8 +22,6 @@ for (const f of testFiles()) {
   console.log(`built ${test.id}`);
 }
 const kits = Object.fromEntries(locales().map(l => [l, assets(l)]));
-// Grade 6 has no ready test yet, so its card leads to the form.
-if (!cards.some(c => c.includes("כיתה ו'"))) cards.push(`<a class="card soon" href="#make"><span class="big" aria-hidden="true">ו'</span><span class="in"><b>כיתה ו'</b><small>עוד אין תרגול מוכן. עם מבוגר אפשר להכין אחד לפי נושאים.</small><span class="b">להכין תרגול</span></span></a>`);
 const values = { cards: cards.join('\n'), downloads: downloads.join(' '), data: jsonForScript({ kits, ready, topics: JSON.parse(read('locales/he/topics.json')), template: read('prompts/make-a-test.md'), format: read('docs/FORMAT.md') }), app: join('core.js', 'package.js', 'request.js', 'maker.js') };
 fs.writeFileSync(path.join(out, 'index.html'), read('src/site.html').replace(/\{\{(\w+)\}\}/g, (m, k) => values[k] ?? m));
 console.log('built index.html');
