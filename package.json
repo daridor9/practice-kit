@@ -1,0 +1,10 @@
+{
+  "name": "practice-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turn a worksheet into an interactive practice page that an AI chat can manage.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "check": "node scripts/validate.mjs", "test": "node --test test/*.test.js", "build": "node scripts/build.mjs" }
+}

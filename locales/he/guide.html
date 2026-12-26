@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="{{lang}}" dir="{{dir}}"><!--
+{{notice}}--><head><meta charset="utf-8"><title>להתחיל כאן: {{title}}</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;font:18px/1.6 Rubik,Arial,sans-serif;background:light-dark(#fff,#0d1330);color:light-dark(#141a3a,#eef1ff)}
+header{background:#2447d8;color:#fff;padding:30px 0}.w{max-width:760px;margin:auto;padding:0 20px}h1{font-size:36px;line-height:1.15;margin:0 0 6px}header p{margin:0}h2{font-size:24px;margin:34px 0 6px}
+ol{padding-inline-start:26px}li{margin:14px 0}.b{display:inline-block;font:700 18px Arial,sans-serif;background:#ffd23f;color:#141a3a;border:2px solid #141a3a;border-radius:10px;padding:11px 20px;margin-top:8px;cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid #ff7a3d;outline-offset:2px}textarea{width:100%;height:150px;margin-top:10px;font:15px/1.5 Arial;padding:10px}footer{font-size:14px;padding-block:20px 40px}</style></head><body>
+<header><div class="w"><h1>{{title}}</h1><p>{{count}} שאלות. הדף בודק את התשובות, וצ'אט עם AI מנהל את התרגול.</p></div></header>
+<main class="w"><h2>לפני שמתחילים</h2>
+<ol><li>עובדים במחשב, לא בטלפון. את קובץ ה-ZIP צריך קודם לחלץ לתיקייה (לחיצה כפולה במק, "חלץ הכול" בווינדוס).</li>
+<li>פותחים שיחה חדשה ב-ChatGPT, ב-Claude או בצ'אט AI אחר, בחשבון של ההורה. ההורה נשאר ליד ומפעיל את הצ'אט.</li>
+<li>מעתיקים את ההוראות, מדביקים אותן בצ'אט ושולחים.<br><button class="b" id="c">העתקת ההוראות לצ'אט</button> <span id="m" aria-live="polite"></span><div id="f" hidden><textarea readonly id="t" aria-label="ההוראות לצ'אט">{{tutor}}</textarea></div></li>
+<li>פותחים את התרגול ומתחילים.<br><a class="b" href="2-practice.html" target="_blank">פתיחת התרגול</a></li></ol>
+<h2>בזמן התרגול</h2><ul><li>הצ'אט אומר אילו שאלות לפתור בכל סבב. פותרים אותן בדף.</li><li>נתקעים? לוחצים בשאלה על "העתקת השאלה לצ'אט", ומדביקים בצ'אט כדי לקבל רמז.</li><li>ההתקדמות נשמרת בדפדפן, אז אפשר לעצור ולהמשיך באותו מחשב.</li></ul>
+<h2>בסוף</h2><ul><li>בדף התרגול לוחצים על "סיכום", ואז על "העתקת הסיכום לצ'אט", ומדביקים בצ'אט.</li><li>הצ'אט בודק את ההסברים, נותן כמה תרגילי חיזוק וכותב דוח קצר להורים. אפשר להעתיק ולשלוח אותו.</li></ul>
+<h2>כדאי לדעת</h2><ul><li>ההוראות לצ'אט כוללות את התשובות. כדאי שהילד לא יגלול למעלה בשיחה.</li><li>הצ'אט יכול לטעות. אם הוא והדף לא מסכימים, הדף קובע.</li><li>לא כותבים בצ'אט שם מלא או פרטים אישיים של הילד.</li><li>אם ההעתקה לא עובדת, אפשר לצרף לשיחה את הקובץ 3-for-ai-tutor.txt.</li></ul></main><footer class="w">{{credits}}</footer>
+<script>document.getElementById('c').onclick=async()=>{const t=document.getElementById('t'),m=document.getElementById('m');let ok=true;try{await navigator.clipboard.writeText(t.value)}catch{document.getElementById('f').hidden=false;t.select();try{ok=document.execCommand('copy')}catch{ok=false}}m.textContent=ok?"הועתק. מדביקים בצ'אט ושולחים.":'סמנו את הטקסט והעתיקו:';if(!ok)document.getElementById('f').hidden=false}</script></body></html>

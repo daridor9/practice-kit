@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>ערכת תרגול להורים</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;font:18px/1.6 Rubik,Arial,sans-serif;background:light-dark(#fff,#0d1330);color:light-dark(#141a3a,#eef1ff)}
+header{background:#2447d8;color:#fff;padding:36px 0}.w{max-width:800px;margin:auto;padding:0 20px}h1{font-size:40px;line-height:1.1;margin:0 0 8px}header p{margin:0;max-width:36em}h2{font-size:26px;margin:38px 0 6px}
+ul.t{list-style:none;padding:0}ul.t li{border:2px solid currentColor;border-radius:12px;padding:16px 18px;margin:12px 0}ol{padding-inline-start:26px}li{margin:14px 0}a{color:light-dark(#2447d8,#9db1ff)}
+.b{display:inline-block;font:700 17px Arial,sans-serif;background:#ffd23f;color:#141a3a;border:2px solid #141a3a;border-radius:10px;padding:10px 18px;margin-top:8px;cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid #ff7a3d;outline-offset:2px}textarea{width:100%;color:inherit;background:light-dark(#fff,#161e45);border:2px solid light-dark(#8391c4,#6a79b8);border-radius:9px;height:170px;margin-top:10px;font:15px/1.5 monospace;padding:10px}summary{cursor:pointer}
+[hidden]{display:none!important}.warn{border:2px solid light-dark(#c22f16,#ff9d88);background:light-dark(#ffe9e3,#45202b);border-radius:10px;padding:12px 16px}.warn ul{margin:4px 0}form{border:2px solid currentColor;border-radius:12px;padding:16px 18px;margin-top:12px}fieldset{border:0;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px}legend{font-weight:700;padding:0;margin-bottom:6px}.ck{display:flex;align-items:center;gap:8px;border:1px solid light-dark(#8391c4,#6a79b8);border-radius:9px;padding:7px 13px;min-height:44px;cursor:pointer}.ck:has(:checked){background:light-dark(#e9eeff,#202b62);border-color:light-dark(#2447d8,#9db1ff)}.ck input{width:19px;height:19px;margin:0;accent-color:#2447d8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}form label:not(.ck){display:block;font-weight:500}form select,form input:not([type=radio]):not([type=checkbox]){display:block;width:100%;height:46px;font:17px Arial,sans-serif;color:inherit;background:light-dark(#fff,#161e45);border:2px solid light-dark(#8391c4,#6a79b8);border-radius:9px;padding:0 10px;margin-top:4px}.note{font-size:16px;margin:6px 0 14px}.ln{font:inherit;background:none;border:0;padding:6px 0;color:light-dark(#2447d8,#9db1ff);text-decoration:underline;cursor:pointer}footer{padding:40px 0}</style></head><body>
+<header><div class="w"><h1>ערכת תרגול להורים</h1><p>תרגול אינטראקטיבי לפי הנושאים שבחרתם או לפי דף עבודה, עם רמזים, פתרונות וצ'אט AI שמנהל את התרגול. חינם, בלי הרשמה, ובלי לשלוח מידע לשום מקום.</p></div></header>
+<main class="w"><h2>תרגולים מוכנים</h2><p>הערכה מתאימה בעיקר לחשבון בכיתות ג' עד ו'. לא יודעים אם משהו כבר נלמד? עברו על השאלות לפני שנותנים לילד.</p><ul class="t">{{cards}}</ul>
+<h2>להכין תרגול משלכם</h2>
+<p>לא צריך דף עבודה. בוחרים כיתה ונושאים, וצ'אט AI כותב את השאלות.</p>
+<ol><li>בוחרים מה להכין.
+<form id="form"><fieldset class="modes"><legend>איך מתחילים?</legend>
+<label class="ck"><input type="radio" name="mode" value="topics" id="m1" checked> לפי נושאים</label>
+<label class="ck"><input type="radio" name="mode" value="version" id="m2"> גרסה חדשה של תרגול מוכן</label>
+<label class="ck"><input type="radio" name="mode" value="worksheet" id="m3"> לפי דף עבודה שיש לי</label></fieldset>
+<div class="grid"><label data-for="topics worksheet">כיתה<select id="grade"></select></label>
+<label data-for="version">תרגול<select id="ready"></select></label>
+<label>מספר שאלות<select id="count"><option>10</option><option selected>15</option><option>20</option></select></label>
+<label>רמה<select id="level"><option value="easier">קצת קל יותר</option><option value="regular" selected>רגילה</option><option value="harder">קצת קשה יותר</option></select></label></div>
+<div id="otherBox" hidden><label>איזו כיתה?<input id="otherGrade" maxlength="60" autocomplete="off"></label><p class="note">הערכה נבדקה בכיתות ג' עד ה'. בכיתות אחרות כתבו את הנושאים בעצמכם, ובדקו את השאלות בקפידה.</p></div>
+<div data-for="topics"><p><b>מה לתרגל?</b> סמנו רק נושאים שכבר נלמדו בכיתה. <button type="button" class="ln" id="pickAll">לסמן או לנקות הכול</button></p><div id="topics"></div>
+<label>נושא אחר<input id="own" maxlength="300" autocomplete="off"></label></div>
+<p class="note" data-for="worksheet">מוחקים קודם מהצילום שם, בית ספר ופרטים אישיים.</p>
+<label>בקשה נוספת (לא חובה)<input id="extra" maxlength="400" autocomplete="off" placeholder="למשל: יותר שאלות מילוליות"></label><p class="note">לא כותבים שם או פרטים אישיים של הילד.</p></form></li>
+<li>מעתיקים את ההוראות, מדביקים אותן בצ'אט AI ושולחים.<br><button class="b" id="copyPrompt">העתקת ההוראות</button> <span id="promptMsg" aria-live="polite"></span><details><summary>הצגת ההוראות</summary><textarea readonly dir="auto" id="prompt" aria-label="הוראות להכנת תרגול"></textarea></details></li>
+<li>מדביקים כאן את התשובה של הצ'אט.<textarea dir="ltr" id="json" aria-label="קובץ התרגול"></textarea><button class="b" id="checkBtn">בדיקת הקובץ</button><div id="result" aria-live="polite"></div></li>
+<li>עוברים על השאלות ומורידים את החבילה.<div id="done" hidden><button class="b" id="tryIt">לנסות את התרגול</button> <button class="b" id="getZip">הורדת החבילה</button></div></li></ol>
+<h2>חשוב לדעת</h2><ul><li>צ'אט AI יכול לטעות. מבוגר צריך לעבור על כל שאלה לפני שהילד פותר.</li><li>מכינים שאלות חדשות על אותם נושאים. לא מפרסמים העתק של דף עבודה של בית ספר או של הוצאה לאור.</li></ul></main>
+<footer class="w">קוד: רישיון MIT. שאלות: רישיון CC BY 4.0.</footer>
+<script type="application/json" id="data">{{data}}</script><script type="module">
+{{app}}
+</script></body></html>
